@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Romántica</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #ffd6e7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+            transition: background-color 0.5s ease;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            transition: all 0.5s ease;
+        }
+        
+        h1 {
+            color: #ff66a3;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 18px 30px;
+            font-size: 1.4rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            background-color: white;
+            color: #444;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        .btn-love {
+            color: #ff4081;
+            border: 2px solid #ffbdd8;
+        }
+        
+        .btn-gay {
+            color: #7b68ee;
+            border: 2px solid #c4b5fd;
+        }
+        
+        .letter-container {
+            display: none;
+            margin-top: 30px;
+            perspective: 1000px;
+        }
+        
+        .letter {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s;
+        }
+        
+        .letter:before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 20px;
+            background: #ff85a2;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .letter-content {
+            font-size: 1.3rem;
+            color: #555;
+            line-height: 1.6;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(45deg, #ffe8ee, #ffffff);
+            border-radius: 10px;
+            border: 2px dashed #ffb6c1;
+        }
+        
+        .heart-divider {
+            font-size: 2rem;
+            color: #ff4081;
+            margin: 15px 0;
+        }
+        
+        .signature {
+            text-align: right;
+            font-style: italic;
+            color: #ff4081;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            font-size: 1.2rem;
+            opacity: 0;
+            color: #ff4081;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #ff66a3;
+            font-size: 0.9rem;
+        }
+        
+        .stamp {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border: 2px dashed #ff4081;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff4081;
+            font-weight: bold;
+            transform: rotate(15deg);
+        }
+        
+        .envelope {
+            display: none;
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: #ffacc7;
+            border-radius: 10px;
+            margin: 0 auto 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+        
+        .envelope:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-right: 150px solid transparent;
+            border-top: 100px solid #ff85a2;
+            border-left: 150px solid #ff85a2;
+            border-bottom: 100px solid transparent;
+            border-radius: 10px;
+            z-index: 2;
+        }
+        
+        .envelope:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-right: 150px solid #ff70a1;
+            border-top: 100px solid transparent;
+            border-left: 150px solid transparent;
+            border-bottom: 100px solid #ff70a1;
+            border-radius: 10px;
+            z-index: 2;
+        }
+        
+        .letter-inside {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            height: 90%;
+            background: white;
+            border-radius: 5px;
+            z-index: 1;
+            transition: all 0.5s ease;
+        }
+        
+        .envelope.open .letter-inside {
+            height: 180%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .close-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #ff4081;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: none;
+        }
+        
+        .close-btn:hover {
+            background: #ff1f6d;
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 500px) {
+            .container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                font-size: 1.2rem;
+                padding: 15px 25px;
+            }
+            
+            .letter-content {
+                font-size: 1.1rem;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="mainContainer">
+        <h1>❤️ Mensaje Especial ❤️</h1>
+        
+        <div class="buttons-container">
+            <button class="btn btn-love" id="btnLove">
+                Por qué te amo
+                <div class="hearts" id="heartsLove"></div>
+            </button>
+            
+            <button class="btn btn-gay" id="btnGay">
+                Toca si eres gay
+                <div class="hearts" id="heartsGay"></div>
+            </button>
+        </div>
+        
+        <div class="letter-container" id="letterContainer">
+            <div class="envelope" id="envelope">
+                <div class="letter-inside"></div>
+            </div>
+            
+            <div class="letter">
+                <div class="stamp">❤️</div>
+                <div class="letter-content">
+                    <div class="heart-divider">❤️</div>
+                    <p>Porq si xd</p>
+                    <div class="heart-divider">❤️</div>
+                    <p>No necesito razones para amarte,</p>
+                    <p>simplemente lo haces todo mejor.</p>
+                    <div class="signature">Para ti, con amor</div>
+                </div>
+            </div>
+            
+            <button class="close-btn" id="closeBtn">Cerrar carta</button>
+        </div>
+    </div>
+    
+    <div class="footer">
+        Hecho con ❤️ - Para alguien especial
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const btnLove = document.getElementById('btnLove');
+            const btnGay = document.getElementById('btnGay');
+            const letterContainer = document.getElementById('letterContainer');
+            const mainContainer = document.getElementById('mainContainer');
+            const envelope = document.getElementById('envelope');
+            const closeBtn = document.getElementById('closeBtn');
+            const heartsLove = document.getElementById('heartsLove');
+            const heartsGay = document.getElementById('heartsGay');
+            
+            // Función para crear corazones
+            function createHearts(container, color) {
+                for (let i = 0; i < 15; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animation = `float ${1 + Math.random() * 2}s ease-in-out forwards`;
+                    heart.style.color = color;
+                    heart.style.animationDelay = Math.random() * 0.5 + 's';
+                    container.appendChild(heart);
+                }
+                
+                // Eliminar corazones después de la animación
+                setTimeout(() => {
+                    container.innerHTML = '';
+                }, 3000);
+            }
+            
+            // Botón "Por qué te amo"
+            btnLove.addEventListener('click', function() {
+                // Ocultar botones y mostrar carta
+                document.querySelector('.buttons-container').style.display = 'none';
+                letterContainer.style.display = 'block';
+                envelope.style.display = 'block';
+                
+                // Cambiar el fondo a un rosa más claro
+                document.body.style.backgroundColor = '#ffecf2';
+                
+                // Efecto de corazones
+                createHearts(heartsLove, '#ff4081');
+                
+                // Abrir el sobre después de un breve retraso
+                setTimeout(() => {
+                    envelope.classList.add('open');
+                    
+                    // Mostrar la carta después de que se abra el sobre
+                    setTimeout(() => {
+                        document.querySelector('.letter').style.display = 'block';
+                        closeBtn.style.display = 'block';
+                    }, 500);
+                }, 1000);
+            });
+            
+            // Botón "Toca si eres gay"
+            btnGay.addEventListener('click', function() {
+                // Efecto de corazones
+                createHearts(heartsGay, '#7b68ee');
+                
+                // Cambiar temporalmente el color de fondo
+                document.body.style.backgroundColor = '#d6c8ff';
+                
+                // Restaurar el color de fondo después de un tiempo
+                setTimeout(() => {
+                    document.body.style.backgroundColor = '#ffd6e7';
+                }, 1000);
+                
+                // Mostrar mensaje
+                alert("Gay.");
+            });
+            
+            // Cerrar carta
+            closeBtn.addEventListener('click', function() {
+                envelope.classList.remove('open');
+                document.querySelector('.letter').style.display = 'none';
+                closeBtn.style.display = 'none';
+                
+                setTimeout(() => {
+                    letterContainer.style.display = 'none';
+                    envelope.style.display = 'none';
+                    document.querySelector('.buttons-container').style.display = 'flex';
+                    document.body.style.backgroundColor = '#ffd6e7';
+                }, 500);
+            });
+        });
+    </script>
+</body>
+</html>
